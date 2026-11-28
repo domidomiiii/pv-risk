@@ -14,6 +14,12 @@ data/*.db
 data/*.db-journal
 data/uploads/*
 !data/uploads/.gitkeep
+data/sample/
+
+# 本地工具、论文配图与验证产物（不入库）
+tools/
+docs/
+static/
 
 # Streamlit 密钥（本地/云端敏感信息，绝不提交）
 .streamlit/secrets.toml
