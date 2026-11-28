@@ -14,11 +14,13 @@ data/*.db
 data/*.db-journal
 data/uploads/*
 !data/uploads/.gitkeep
-data/sample/
 
-# 本地工具、论文配图与验证产物（不入库）
-tools/
-docs/
+# 修改过程产生的多余文件（不入库）
+tools/make_figures.py
+tools/revise_ch8.py
+docs/fig8_1_architecture.png
+docs/fig8_2_flow.png
+docs/verify_*.png
 static/
 
 # Streamlit 密钥（本地/云端敏感信息，绝不提交）
