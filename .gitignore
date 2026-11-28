@@ -32,3 +32,4 @@ Thumbs.db
 *.log
 .idea/
 .vscode/
+docs/streamlit_cloud_signin.png
