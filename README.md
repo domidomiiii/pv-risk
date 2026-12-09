@@ -15,17 +15,15 @@ pip install -r requirements.txt
 ## 2. 启动系统
 
 ```bash
-streamlit run app.py
+python app.py
 ```
 
-浏览器自动打开 http://localhost:8501 。未自动打开时手动访问该地址。
-
-注意：`python app.py` 不能启动服务，Streamlit 应用必须用 `streamlit run` 启动。
+或等价的 `streamlit run app.py`。浏览器自动打开 http://localhost:8501 ，未自动打开时手动访问该地址。
 
 端口被占用时换端口：
 
 ```bash
-streamlit run app.py --server.port 8502
+python app.py --server.port 8502
 ```
 
 ## 3. 页面说明

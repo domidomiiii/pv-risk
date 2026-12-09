@@ -1,4 +1,4 @@
-"""PV-Risk 主入口。运行：streamlit run app.py"""
+"""PV-Risk 主入口。运行：python app.py 或 streamlit run app.py"""
 from __future__ import annotations
 
 import os
@@ -8,6 +8,18 @@ import sys
 _ROOT = os.path.dirname(os.path.abspath(__file__))
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
+
+# python app.py 直接运行时转调 streamlit run；已在 streamlit 内则跳过
+if __name__ == "__main__":
+    from streamlit.runtime.scriptrunner import get_script_run_ctx
+
+    if get_script_run_ctx() is None:
+        import subprocess
+
+        sys.exit(subprocess.call(
+            [sys.executable, "-m", "streamlit", "run", os.path.abspath(__file__)]
+            + sys.argv[1:]
+        ))
 
 import streamlit as st
 
