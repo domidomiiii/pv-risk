@@ -1,11 +1,7 @@
-"""预处理：1%/99% 缩尾与 Z-score 标准化。
+"""缩尾与 Z-score 标准化。
 
-严格遵循论文表 7-2 参数与计算顺序：
-    第一步 缩尾：按训练集 P1/P99 分位点截断，超出部分取边界值。
-    第二步 标准化：z = (x - 缩尾后均值) / 缩尾后标准差。
-
-论文强调：均值和标准差为缩尾后的数值，即先按 P1/P99 截断再计算，顺序不可颠倒。
-所有分位点、均值、标准差均取自训练集（2014—2022，n=551），不使用测试期数据。
+先按 P1/P99 截断，再用缩尾后的均值与标准差标准化。
+参数取自训练集（2014—2022，n=551）。
 """
 from __future__ import annotations
 
@@ -38,7 +34,7 @@ def winsorize(value: float, p1: float, p99: float) -> tuple[float, bool, bool]:
 def standardize(winsorized: float, mean: float, std: float) -> float:
     """Z-score 标准化：z = (x - mean) / std。"""
     if abs(std) < 1e-12:
-        # 论文参数中 std 均为正；此处防御性处理，避免除零
+        # 防除零
         return 0.0
     return (winsorized - mean) / std
 

@@ -1,9 +1,4 @@
-"""Plotly 交互式图表组件。
-
-统一金融终端深色风格。所有图表仅使用论文已公布的汇总数值绘制，
-不伪造逐观测数据；图 5-1（ROC/PR）、图 5-2（SHAP 分布）、图 5-3（SHAP 依赖）
-因论文未提供逐点数据，改以表格/文字呈现，不在此绘制曲线。
-"""
+"""Plotly 图表组件（深色风格）。"""
 from __future__ import annotations
 
 from typing import Dict, List, Optional
@@ -12,7 +7,7 @@ import plotly.graph_objects as go
 
 from components.theme import PLOT_ACCENT, PLOT_BG, PLOT_GRID, PLOT_PANEL, PLOT_TEXT
 
-# 模型对比配色（深色舞台：信号橙 + 骨白/灰阶 + 少量数据色）
+# 模型对比配色
 MODEL_COLORS = {
     "Altman Z''": "#6b665c",
     "单变量基准（−ROA）": "#f4f1eb",

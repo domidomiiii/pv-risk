@@ -1,8 +1,4 @@
-"""评估记录的数据访问层（Repository）。
-
-提供保存、查询、删除企业风险评估历史记录的操作。
-所有 JSON 字段以字符串形式存储，读取时反序列化。
-"""
+"""评估记录的保存、查询与删除。"""
 from __future__ import annotations
 
 import json

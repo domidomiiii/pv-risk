@@ -1,11 +1,6 @@
-"""SQLite 连接与初始化。
+"""SQLite 连接与建表。
 
-数据库目录选择优先级：
-    1. 环境变量 PV_RISK_DB_DIR 指定的目录（便于 VPS/容器持久化挂载）；
-    2. 项目内 data/ 目录（本地开发默认）；
-    3. 若上述目录不可写（如云端只读/临时文件系统），自动回退到系统临时目录，
-       保证应用在 Streamlit Community Cloud 等平台仍可运行（数据为会话级，重启即清空）。
-首次运行时按 schema.sql 建表。
+目录优先 PV_RISK_DB_DIR，其次 data/，不可写时回退系统临时目录。
 """
 from __future__ import annotations
 

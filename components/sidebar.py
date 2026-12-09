@@ -1,9 +1,9 @@
-"""左侧固定导航栏：最多四个一级菜单。"""
+"""侧栏导航。"""
 from __future__ import annotations
 
 import streamlit as st
 
-# 四个一级菜单（键 -> 显示名）
+# 一级菜单
 MENU = {
     "dashboard": "首页 · 研究概览",
     "assessment": "企业风险评估",

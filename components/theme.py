@@ -1,13 +1,7 @@
-"""全局主题与样式：动力学排印（深色舞台 + 可变字体动效）。
+"""全局样式与配色。
 
-配色方案（design.md 令牌）：
-    - 舞台底 Ink Black #0b0b0c，卡片 Panel #141416
-    - 文字 Bone #f4f1eb，次级 Muted Grey #8a857b
-    - 唯一强调色 Signal Orange #ff4d00：主 CTA、关键词与 hover
-    - 边框 rgba(244,241,235,0.12)，圆角 2px
-动效纪律：只动 transform / opacity / font-variation-settings；
-入场 expo-out 0.7—0.9s；跑马灯 24s linear 无缝循环并提供暂停；
-prefers-reduced-motion 直接终态。风险等级 A—D 为数据语义色，不作品牌强调。
+底色 #0b0b0c，卡片 #141416，文字 #f4f1eb，强调色 #ff4d00。
+等级色 A—D 单独用于徽章与仪表。
 """
 from __future__ import annotations
 
@@ -180,7 +174,7 @@ hr { border-color: var(--bd); }
 }
 @keyframes pv-rise { to { transform: translateY(0); opacity: 1; } }
 
-/* 字重呼吸：2.4s 循环，仅 transform/opacity/font-variation-settings 纪律内 */
+/* 字重呼吸：2.4s 循环 */
 .pv-breath { animation: pv-breath 2.4s ease-in-out infinite; }
 @keyframes pv-breath {
     0%, 100% { font-variation-settings: 'wght' 300; }

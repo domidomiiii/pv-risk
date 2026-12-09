@@ -1,12 +1,6 @@
-"""自包含交互组件（iframe 内完整 JS，经 Streamlit 组件协议双向通信）。
+"""交互组件（iframe 内运行 JS）：首屏、评分沙盘、结果仪表。
 
-三个组件，全部沿用动力学排印令牌（墨黑/骨白/信号橙/Panel）：
-    - kinetic_hero：指针响应可变字重首屏 + 磁吸 CTA（回传导航跳转）
-    - score_sandbox：八滑杆实时评分沙盘（缩尾→z→logit→分值→等级→贡献），
-      仪表指针阻尼动画、贡献条伸缩、重置/随机/案例/导出
-    - result_gauge：真实评估结果的仪表与贡献瀑布动画
-动效纪律：只动 transform / opacity / font-variation-settings；
-单 rAF 循环驱动阻尼；prefers-reduced-motion 直接终态。
+动画只用 transform/opacity，单 rAF 循环驱动。
 """
 from __future__ import annotations
 
@@ -41,10 +35,7 @@ _FONT_IMPORT = (
 
 
 def _params_payload() -> Dict[str, Any]:
-    """评分链路参数（表 7-2 / 表 5-1 / 重定阈值），供组件内客户端实时复算。
-
-    客户端与后端共用同一载荷：符号约束变量、联动相关系数、固定文案均由此下发。
-    """
+    """客户端复算参数，与后端共用同一载荷。"""
     mp = load_model_parameters()
     rl = load_risk_levels()
     params = mp["scorecard_params"]["params"]
@@ -155,8 +146,7 @@ transition:border-color .4s,color .4s;}
   if(reduce){chars.forEach(function(s){s.style.transform='none';s.style.opacity=1;});}
   else{requestAnimationFrame(frame);}
   function send(v){
-    // iframe 持 allow-same-origin：直接点击父页侧栏对应导航项，
-    // 走 Streamlit widget 机制完成跳转（sandbox 禁止 top-navigation）
+    // 点击父页侧栏导航跳转（sandbox 禁止 top-navigation）
     try{
       var map={dashboard:'首页',assessment:'企业风险评估',empirical:'实证研究',data:'数据管理'};
       var labels=window.parent.document.querySelectorAll('section[data-testid="stSidebar"] label');
@@ -413,7 +403,7 @@ border-left:2px solid var(--c);padding-left:8px;display:none;}
       clipped[k]=(x<P.p1[k]||x>P.p99[k]);
       z[k]=(c-P.mean[k])/P.std[k];
       raw[k]=coef[k]*z[k];
-      // 符号约束：lev 负贡献置零，logit 与排序均用截断后贡献（与后端一致）
+      // lev 负贡献置零（与后端一致）
       contrib[k]=(CLAMP.indexOf(k)>=0)?Math.max(0,raw[k]):raw[k];
       logit+=contrib[k];
     });

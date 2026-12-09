@@ -1,9 +1,4 @@
-"""企业风险评估（系统核心功能）。
-
-包含：企业信息与财务数据输入（手动 / Excel / 内置验证案例）、八项指标自动计算、
-Firth Logit 评分卡、评估结果展示（指标原始值/缩尾值/z/贡献、logit、评分、等级、
-Top-3 风险来源）、保存历史与导出。所有计算真实运行。
-"""
+"""企业风险评估页：数据录入、评分、结果展示、历史与导出。"""
 from __future__ import annotations
 
 from typing import Any, Dict
@@ -159,7 +154,7 @@ def _validation_case_flow() -> None:
         unsafe_allow_html=True,
     )
 
-    # 以论文表 7-3 的八项指标原始值直接评分（真实计算，不写死结果）
+    # 以论文表 7-3 的八项指标原始值直接评分
     assessment = assessment_service.assess_from_indicators(
         company_name=case["company_name"],
         stock_code=case["stock_code"],

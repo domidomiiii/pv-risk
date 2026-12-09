@@ -1,15 +1,6 @@
-"""实证研究：以顶部二级标签整合论文第 3—7 章全部研究内容。
+"""实证研究页：五个标签展示论文第 3—7 章。
 
-标签：
-    A 研究设计与样本（第 3 章）
-    B 模型与研究方法（第 4 章）
-    C 实证结果与模型比较（第 5 章）
-    D 稳健性检验（第 6 章）
-    E 评分卡构建与案例分析（第 7 章）
-
-所有实证数据来自 config/research_results.json 与 model_parameters.json，
-均标注为「论文实证结果」。图表仅用论文已公布汇总值绘制，不伪造逐点数据；
-图 5-1/5-2/5-3 因无逐点数据以表格/文字呈现。
+数据来自 config/research_results.json 与 model_parameters.json。
 """
 from __future__ import annotations
 

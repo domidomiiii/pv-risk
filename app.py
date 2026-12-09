@@ -1,11 +1,4 @@
-"""PV-Risk 主入口。
-
-光伏上市公司财务风险预警与实证分析系统。
-运行： streamlit run app.py
-
-结构：左侧固定导航栏（四个一级菜单）+ 主区域页面。
-所有评分计算真实运行；论文实证结果以已公布数据静态/交互展示并标注。
-"""
+"""PV-Risk 主入口。运行：streamlit run app.py"""
 from __future__ import annotations
 
 import os

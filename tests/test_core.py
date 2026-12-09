@@ -1,16 +1,4 @@
-"""核心算法单元测试。
-
-重点验证：
-1. 八项指标计算遵循论文表 3-1 口径。
-2. 缩尾 + 标准化遵循表 7-2 参数与"先缩尾后标准化"顺序。
-3. Firth 评分复算海源复材案例（符号约束后 logit≈2.141, score≈89.5, D 级）。
-4. 风险等级严格按重定阈值 14.23/23.17/37.27。
-5. 风险来源分解取截断后正向贡献最大三项；lev 负贡献置零、原始贡献保留。
-6. 沙盘联动模式与后端复算一致，且推高 lev 不会降低分值。
-7. 缺失值 / 分母为零校验。
-
-运行： python -m pytest tests/ -v   或   python tests/test_core.py
-"""
+"""核心算法单元测试。运行：python tests/test_core.py"""
 from __future__ import annotations
 
 import math

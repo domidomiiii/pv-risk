@@ -1,8 +1,4 @@
-"""评估结果导出服务（Excel）。
-
-支持导出单次评估的完整明细（指标原始值/缩尾值/z 值/贡献、logit、评分、
-等级、风险来源），以及历史记录列表。使用 openpyxl 引擎。
-"""
+"""评估结果与历史记录导出为 Excel。"""
 from __future__ import annotations
 
 import io

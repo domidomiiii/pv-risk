@@ -1,8 +1,4 @@
-"""配置文件加载器：集中读取 config/ 下的论文参数与实证结果 JSON。
-
-所有模块通过本加载器获取论文参数，避免在各处硬编码数值，
-确保系统计算严格遵循论文口径且不修改任何模型参数、阈值。
-"""
+"""读取 config/ 下的参数与实证结果 JSON。"""
 from __future__ import annotations
 
 import json
